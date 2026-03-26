@@ -449,111 +449,7 @@ body{
 }
 .filter-expand:active{opacity:0.6}
 
-/* 左下角快捷导航 */
-.quick-nav{
-  position:fixed;
-  left:16px;
-  bottom: calc(80px + var(--safe-bottom));
-  z-index:1000;
-  width:fit-content;
-  max-width: calc(100% - 32px);
-  background:rgba(255,255,255,0.8);
-  -webkit-backdrop-filter:blur(20px);
-  backdrop-filter:blur(20px);
-  border-radius:20px;
-  box-shadow:var(--shadow);
-  overflow:hidden;
-  transition:all var(--anim-normal);
-}
-/* backdrop-filter降级兼容 */
-@supports not (backdrop-filter: blur(20px)) {
-  .quick-nav{background:var(--card)}
-  .bottom-nav{background:var(--card)}
-}
-.quick-nav.collapsed{height:40px;width:70px}
-.quick-nav.expanded{
-  width: calc(100% - 32px);
-  max-height: 70vh;
-  overflow-y: auto;
-  overflow-x: hidden;
-}
-.nav-tabs {
-  flex-wrap: wrap;
-  max-height: none;
-}
-.nav-toggle-btn{
-  width:100%;
-  height:40px;
-  border:none;
-  background:transparent;
-  color:var(--primary);
-  font-size:15px;
-  font-weight:500;
-  cursor:pointer;
-  display:grid;
-  place-items:center;
-  touch-action:manipulation;
-  -webkit-user-select:none;
-  user-select:none;
-  tabindex:0;
-}
-.nav-tabs{
-  display:flex;
-  gap:8px;
-  padding:10px 12px;
-  overflow-x:auto;
-  white-space:nowrap;
-  scrollbar-width:none;
-}
-.nav-tabs::-webkit-scrollbar{display:none}
-.nav-tab{
-  padding:6px 12px;
-  border-radius:15px;
-  background:var(--bg-secondary);
-  color:var(--text);
-  font-size:13px;
-  border:none;
-  cursor:pointer;
-  flex-shrink:0;
-  transition:all var(--anim-fast);
-  touch-action:manipulation;
-  -webkit-user-select:none;
-  user-select:none;
-  tabindex:0;
-}
-.nav-tab:active{background:var(--primary);color:#FFFFFF}
 
-/* 返回顶部按钮 */
-.back-top-btn{
-  position:fixed;
-  right:16px;
-  bottom: calc(80px + var(--safe-bottom));
-  z-index:997;
-  width:44px;
-  height:44px;
-  border-radius:50%;
-  background:rgba(0,122,255,0.9);
-  -webkit-backdrop-filter:blur(10px);
-  backdrop-filter:blur(10px);
-  color:#FFFFFF;
-  border:none;
-  font-size:18px;
-  cursor:pointer;
-  display:grid;
-  place-items:center;
-  opacity:0;
-  transition:opacity var(--anim-normal);
-  pointer-events:none;
-  touch-action:manipulation;
-  -webkit-user-select:none;
-  user-select:none;
-  tabindex:0;
-}
-.back-top-btn.show{
-  opacity:1;
-  pointer-events:auto;
-}
-.back-top-btn:active{opacity:0.6}
 
 /* 固定底部导航栏 */
 .bottom-nav{
@@ -1848,27 +1744,7 @@ html, body {
   </div>
 </div>
 
-<!-- 快捷导航 -->
-<div class="quick-nav collapsed" id="quickNav" role="navigation" aria-label="模块快捷导航">
-  <button class="nav-toggle-btn" id="navToggle" aria-label="展开快捷导航" onclick="toggleNav()">导航</button>
-  <div class="nav-tabs" id="navTabs" style="display:none" role="tablist">
-    <button class="nav-tab" onclick="quickNavTo('mod-saved')">我的方案</button>
-    <button class="nav-tab" onclick="quickNavTo('mod-zodiac')">生肖</button>
-    <button class="nav-tab" onclick="quickNavTo('mod-color')">波色</button>
-    <button class="nav-tab" onclick="quickNavTo('mod-colorsx')">波色单双</button>
-    <button class="nav-tab" onclick="quickNavTo('mod-type')">家禽野兽</button>
-    <button class="nav-tab" onclick="quickNavTo('mod-element')">五行</button>
-    <button class="nav-tab" onclick="quickNavTo('mod-head')">头数</button>
-    <button class="nav-tab" onclick="quickNavTo('mod-tail')">尾数</button>
-    <button class="nav-tab" onclick="quickNavTo('mod-sum')">尾合</button>
-    <button class="nav-tab" onclick="quickNavTo('mod-bs')">大小单双</button>
-    <button class="nav-tab" onclick="quickNavTo('mod-hot')">冷热号</button>
-    <button class="nav-tab" onclick="quickNavTo('mod-exclude')">号码排除</button>
-  </div>
-</div>
 
-<!-- 返回顶部按钮 -->
-<button class="back-top-btn" id="backTopBtn" aria-label="返回顶部">↑</button>
 
 <!-- 固定底部导航栏 -->
 <div class="bottom-nav" role="navigation" aria-label="底部主导航">
@@ -2559,12 +2435,7 @@ const DOM = {
   get filterList() { return this._get('filterList'); },
   // 生肖标签
   get zodiacTags() { return this._get('zodiacTags'); },
-  // 快捷导航
-  get quickNav() { return this._get('quickNav'); },
-  get navToggle() { return this._get('navToggle'); },
-  get navTabs() { return this._get('navTabs'); },
-  // 返回顶部
-  get backTopBtn() { return this._get('backTopBtn'); },
+
   
   // 内部懒加载方法
   _get: function(id) {
@@ -2579,9 +2450,7 @@ const DOM = {
     const ids = [
       'loadingMask', 'resultCount', 'resultNums',
       'excludeCount', 'excludeGrid', 'lockExclude',
-      'filterList', 'zodiacTags',
-      'quickNav', 'navToggle', 'navTabs',
-      'backTopBtn'
+      'filterList', 'zodiacTags'
     ];
     ids.forEach(id => this._get(id));
   }
@@ -3234,11 +3103,7 @@ const Business = {
       }
     }
     
-    // 控制快捷导航的显示/隐藏：仅在筛选页面(index=0)显示
-    const quickNav = document.getElementById('quickNav');
-    if(quickNav) {
-      quickNav.style.display = index === 0 ? 'block' : 'none';
-    }
+
     
     // 页面特定处理
     if(index === 2) {
@@ -4204,80 +4069,10 @@ const Business = {
   },
 
   /**
-   * 滚动到指定模块
-   * @param {string} targetId - 模块ID
-   */
-  scrollToModule: (targetId) => {
-    const targetEl = document.getElementById(targetId);
-    if(targetEl){
-      const offset = CONFIG.TOP_OFFSET + Utils.getSafeTop();
-      window.scrollTo({top: targetEl.offsetTop - offset, behavior: 'smooth'});
-    }
-    setTimeout(() => {
-      Business.toggleQuickNav(false);
-    }, 600);
-  },
-
-  /**
-   * 切换快捷导航展开/收起
-   * @param {boolean|null} isOpen - 强制指定展开/收起
-   */
-  toggleQuickNav: (isOpen = null) => {
-    const quickNav = document.getElementById('quickNav');
-    const navToggle = document.getElementById('navToggle');
-    const navTabs = document.getElementById('navTabs');
-    
-    if (!quickNav) return;
-    
-    const isCollapsed = quickNav.classList.contains('collapsed');
-    const shouldOpen = isOpen === null ? isCollapsed : isOpen;
-
-    if(shouldOpen){
-      quickNav.classList.remove('collapsed');
-      quickNav.classList.add('expanded');
-      if (navToggle) navToggle.style.display = 'none';
-      if (navTabs) navTabs.style.display = 'flex';
-    } else {
-      quickNav.classList.remove('expanded');
-      quickNav.classList.add('collapsed');
-      if (navTabs) navTabs.style.display = 'none';
-      if (navToggle) navToggle.style.display = 'grid';
-    }
-  },
-
-  /**
-   * 返回顶部
-   */
-  backToTop: () => {
-    window.scrollTo({top: 0, behavior: 'smooth'});
-  },
-
-  /**
-   * 滚动事件处理（已节流优化）
-   */
-  handleScroll: Utils.throttle(() => {
-    const state = StateManager._state;
-    const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
-    clearTimeout(state.scrollTimer);
-
-    // 显示/隐藏返回顶部按钮
-    if(scrollTop > CONFIG.BACK_TOP_THRESHOLD){
-      DOM.backTopBtn.classList.add('show');
-      // 滚动停止后延迟隐藏
-      state.scrollTimer = setTimeout(() => {
-        DOM.backTopBtn.classList.remove('show');
-      }, CONFIG.SCROLL_HIDE_DELAY);
-    } else {
-      DOM.backTopBtn.classList.remove('show');
-    }
-  }, CONFIG.SCROLL_THROTTLE_DELAY),
-
-  /**
    * 页面卸载清理，避免内存泄漏
    */
   handlePageUnload: () => {
     StateManager.clearAllTimers();
-    window.removeEventListener('scroll', Business.handleScroll);
     window.removeEventListener('beforeunload', Business.handlePageUnload);
   }
 };
@@ -4296,10 +4091,6 @@ const EventBinder = {
     document.addEventListener('click', EventBinder.handleGlobalClick);
     // 键盘回车/空格事件（无障碍支持）
     document.addEventListener('keydown', EventBinder.handleKeyDown);
-    // 滚动事件（已节流）
-    window.addEventListener('scroll', Business.handleScroll);
-    // 点击空白关闭快捷导航
-    document.addEventListener('click', EventBinder.handleClickOutside);
     // 页面卸载清理
     window.addEventListener('beforeunload', Business.handlePageUnload);
     // 全局错误捕获
@@ -4407,12 +4198,6 @@ const EventBinder = {
       return;
     }
 
-    // 5. 返回顶部
-    if(target.id === 'backTopBtn'){
-      Business.backToTop();
-      return;
-    }
-
     // 6. 按钮动作处理（用枚举避免硬编码错误）
     let actionBtn = target.closest('[data-action]');
     
@@ -4495,16 +4280,7 @@ const EventBinder = {
     }
   },
 
-  /**
-   * 点击空白关闭快捷导航
-   * @param {MouseEvent} e - 点击事件
-   */
-  handleClickOutside: (e) => {
-    const quickNav = document.getElementById('quickNav');
-    if(quickNav && !quickNav.contains(e.target) && quickNav.classList.contains('expanded')){
-      Business.toggleQuickNav(false);
-    }
-  },
+
 
   /**
    * 全局错误捕获
@@ -4538,15 +4314,7 @@ async function initApp() {
     Render.renderFilterList();
     // 8. 初始化事件绑定
     EventBinder.init();
-    // 9. 直接为快捷导航按钮绑定事件（避免事件委托问题）
-    const navToggle = document.getElementById('navToggle');
-    if (navToggle) {
-      navToggle.addEventListener('click', function(e) {
-        e.stopPropagation();
-        Business.toggleQuickNav();
-      });
-    }
-    // 10. 启动分析页面倒计时和自动刷新检查
+    // 9. 启动分析页面倒计时和自动刷新检查
     Business.startCountdown();
     Business.checkDrawTimeLoop();
     // 11. 加载历史数据（分析页面需要）
@@ -4565,62 +4333,7 @@ async function initApp() {
 // 页面加载完成后启动应用
 window.addEventListener('DOMContentLoaded', initApp);
 
-// 全局快捷导航函数
-function toggleNav() {
-  const quickNav = document.getElementById('quickNav');
-  const navToggle = document.getElementById('navToggle');
-  const navTabs = document.getElementById('navTabs');
-  
-  if (!quickNav) return;
-  
-  const isCollapsed = quickNav.classList.contains('collapsed');
-  
-  if (isCollapsed) {
-    quickNav.classList.remove('collapsed');
-    quickNav.classList.add('expanded');
-    if (navToggle) navToggle.style.display = 'none';
-    if (navTabs) navTabs.style.display = 'flex';
-  } else {
-    quickNav.classList.remove('expanded');
-    quickNav.classList.add('collapsed');
-    if (navTabs) navTabs.style.display = 'none';
-    if (navToggle) navToggle.style.display = 'grid';
-  }
-}
 
-function quickNavTo(targetId) {
-  const targetEl = document.getElementById(targetId);
-  if (!targetEl) return;
-  
-  const topBox = document.getElementById('topBox');
-  const topHeight = topBox ? topBox.offsetHeight : 240;
-  
-  targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  
-  setTimeout(() => {
-    const currentScroll = window.pageYOffset || document.documentElement.scrollTop;
-    const targetScroll = currentScroll - topHeight;
-    window.scrollTo({ top: Math.max(0, targetScroll), behavior: 'smooth' });
-  }, 50);
-  
-  setTimeout(() => {
-    const quickNav = document.getElementById('quickNav');
-    if (quickNav) {
-      quickNav.classList.remove('expanded');
-      quickNav.classList.add('collapsed');
-      const navTabs = document.getElementById('navTabs');
-      const navToggle = document.getElementById('navToggle');
-      if (navTabs) navTabs.style.display = 'none';
-      if (navToggle) navToggle.style.display = 'grid';
-    }
-  }, 600);
-}
-
-// 测试函数
-function testNav() {
-  alert('测试函数运行正常！');
-  toggleNav();
-}
 </script>
 </body>
 </html>
